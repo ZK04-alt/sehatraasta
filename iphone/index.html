@@ -8,10 +8,10 @@
 </head><body data-state="starting">
 <main id="setup"><img class="wordmark" src="./app/static/wordmark.svg" width="240" height="72" alt="SehatRaasta">
 <nav aria-label="Language"><button data-lang="en" lang="en">English</button><button data-lang="ur" lang="ur">اردو</button><button data-lang="ps" lang="ps">پښتو</button></nav>
-<h1 id="heading">Opening SehatRaasta</h1><p id="message" role="status" aria-live="polite">Please wait.</p><p id="storage-note"></p>
-<button id="retry" hidden>Try again</button><button id="update" hidden>Install update</button>
+<h1 id="heading">Opening SehatRaasta</h1><div class="opening-track" aria-hidden="true"></div><p id="message" role="status" aria-live="polite">Please wait.</p><button id="retry" hidden>Try again</button>
+<p id="storage-note"></p>
 </main>
-<div id="update-notice" hidden role="status"><p id="update-message"></p><button id="apply-update">Update</button></div>
+<div id="update-notice" hidden role="status"><p id="update-message"></p><div><button id="defer-update">Later</button><button id="apply-update" disabled>Update</button></div></div>
 <iframe id="app" title="SehatRaasta records" hidden sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-forms" allow="camera"></iframe>
-<dialog id="export"><h2 id="export-title">Save file</h2><p id="export-name"></p><a id="save-file" class="button">Save to Files</a><button id="share-file" hidden>Share</button><button id="close-export">Close</button></dialog>
+<dialog id="export" aria-labelledby="export-title"><h2 id="export-title">Save file</h2><p dir="auto" id="export-name"></p><bdi id="export-size" dir="ltr"></bdi><p role="status" id="export-status"></p><a id="save-file" class="button">Save to Files</a><button id="share-file" hidden>Share</button><button id="close-export">Close</button></dialog>
 </body></html>

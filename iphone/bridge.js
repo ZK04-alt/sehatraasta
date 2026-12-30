@@ -1,15 +1,16 @@
 // Record requests travel through messages, never through HTTP form/fetch fallback.
 (() => {
   const mount='/sehatraasta/iphone/app', origin=new URL(document.documentElement.dataset.srUrl).origin;
+  const frameId=document.documentElement.dataset.srFrame;
   const pending=new Map();let next=0;
   let current=document.documentElement.dataset.srUrl || origin+mount+'/';
   const scoped=url=>url.origin===origin && (url.pathname===mount || url.pathname.startsWith(mount+'/'));
   const send=(type,extra={})=>new Promise((resolve,reject)=>{
     const id=++next,timeout=setTimeout(()=>{pending.delete(id);reject(new Error('Local app unavailable'));},180000);
-    pending.set(id,{resolve,reject,timeout});parent.postMessage({type:'sr-'+type,id,...extra},origin);
+    pending.set(id,{resolve,reject,timeout});parent.postMessage({type:'sr-'+type,frameId,id,...extra},origin);
   });
   window.addEventListener('message',event=>{
-    if(event.source!==parent || event.origin!==origin || event.data?.type!=='sr-reply') return;
+    if(event.source!==parent || event.origin!==origin || event.data?.type!=='sr-reply' || event.data.frameId!==frameId) return;
     const item=pending.get(event.data.id);if(!item)return;
     pending.delete(event.data.id);clearTimeout(item.timeout);
     if(event.data.error)item.reject(new Error('Local app unavailable'));else item.resolve(event.data.result);
@@ -44,9 +45,20 @@
     }
     return send('submit',{request:{method,path:url.pathname,query:url.search.slice(1),headers,body},url:url.href});
   }
-  HTMLFormElement.prototype.submit=function(){submit(this).catch(()=>{});};
+  function unconfirmed(){
+    // Serialization failures can occur before the shell receives a request.
+    const alert=document.createElement('p');
+    alert.setAttribute('role','alert');
+    alert.tabIndex=-1;
+    alert.className='error-summary';
+    alert.textContent=({ur:'محفوظ ہونے کی تصدیق نہیں ہوئی۔ ریکارڈ چیک کریں۔',ps:'خوندي کېدل تایید نه شول. ریکارډ وګورئ.'})[document.documentElement.lang] || 'Save not confirmed. Check your records before trying again.';
+    document.querySelectorAll('.submission').forEach(item=>item.hidden=true);
+    document.body.prepend(alert);
+    alert.focus();
+  }
+  HTMLFormElement.prototype.submit=function(){submit(this).catch(unconfirmed);};
   document.addEventListener('DOMContentLoaded',()=>{
-  document.addEventListener('submit',event=>{if(event.defaultPrevented)return;event.preventDefault();submit(event.target,event.submitter).catch(()=>{});});
+  document.addEventListener('submit',event=>{if(event.defaultPrevented)return;event.preventDefault();submit(event.target,event.submitter).catch(unconfirmed);});
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.button!==0)return;
     const url=new URL(link.href,current);

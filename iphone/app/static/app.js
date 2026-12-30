@@ -33,24 +33,47 @@ if (document.body.classList.contains('interface-app')) {
   document.addEventListener('focusout', () => setTimeout(keyboardLayout, 100));
 }
 const scanner = document.querySelector('[data-qr-scanner]');
-if (scanner && ((window.SRAndroid && window.SRAndroid.scanQR) || window.SRBrowser)) {
+if (scanner) {
+  const scannerAvailable=(window.SRAndroid && window.SRAndroid.scanQR) || window.SRBrowser;
+  scanner.hidden=!scannerAvailable;
   const scan = async mode => {
     if (window.SRAndroid) { window.SRAndroid.scanQR(mode==='image', scanner.dataset.prompt); return; }
     if (!window.SRBrowser.scanQR) { window.srQRResult(null,'unavailable'); return; }
     const result = await window.SRBrowser.scanQR(mode, scanner.dataset);
     window.srQRResult(result.payload,result.status);
   };
-  scanner.querySelector('[data-scan-camera]').addEventListener('click', () => scan('camera'));
-  scanner.querySelector('[data-scan-image]').addEventListener('click', () => scan('image'));
+  if(scannerAvailable){
+    scanner.querySelector('[data-scan-camera]').addEventListener('click', () => scan('camera'));
+    scanner.querySelector('[data-scan-image]').addEventListener('click', () => scan('image'));
+  }
+  const field=document.querySelector('[name=payload]');
+  const manual=document.querySelector('[data-manual]');
+  const key=document.querySelector('.required-key');
+  const clear=scanner.querySelector('[data-scan-clear]');
+  const submit=field.form.querySelector('button[value=save]');
+  function resetCode(){
+    field.value='';manual.hidden=false;clear.hidden=true;
+    field.required=true;if(key)key.hidden=false;
+    scanner.querySelector('[data-scan-status]').textContent='';
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  clear.onclick=()=>{resetCode();field.focus();};
   window.srQRResult = (payload, status) => {
-    const field = document.querySelector('[name=payload]');
-    if (typeof payload === 'string' && payload.length <= 200 && field) {
-      field.value = payload;
+    const valid=status==='success' && typeof payload==='string' && payload.length>0 && payload.length<=200;
+    if(valid){
+      manual.hidden=true;clear.hidden=false;field.value=payload;
+      field.required=false;if(key)key.hidden=true;
       field.dispatchEvent(new Event('input', { bubbles: true }));
-      field.focus();
-    }
-    scanner.querySelector('[data-scan-status]').textContent = scanner.dataset[status] || scanner.dataset.invalid;
+      submit.focus();
+    } else if(manual.hidden)resetCode();
+    scanner.querySelector('[data-scan-status]').textContent = scanner.dataset[valid?'success':status==='success'?'invalid':status] || scanner.dataset.invalid;
   };
+  field.addEventListener('paste',e=>{
+    const pasted=e.clipboardData && e.clipboardData.getData('text').trim();
+    if(pasted && pasted.startsWith('{') && pasted.length<=200){
+      e.preventDefault();scanner.hidden=false;window.srQRResult(pasted,'success');
+    }
+  });
 }
 const summary = document.querySelector('#errors');
 if (summary) summary.focus();
@@ -94,14 +117,90 @@ window.addEventListener('pageshow', () => {
   });
 });
 
+// Use the same rule for the visible asterisk and the native form control.
+function requireValue(control, needed) {
+  if (control.required !== needed) control.required = needed;
+  Array.from(control.labels || []).forEach(label => {
+    const mark = label.querySelector('.required-mark');
+    if (mark && mark.hidden === needed) mark.hidden = !needed;
+  });
+}
+function setGroupRequirements(group, active) {
+  group.querySelectorAll('[data-needs-value]').forEach(field => {
+    const control = field.querySelector('input,select,textarea');
+    requireValue(control, active);
+    const custom = field.querySelector('[data-custom] input');
+    if (custom) requireValue(custom, active && control.value === '__custom__');
+  });
+}
+function syncVisitDate() {
+  const input = document.getElementById('medical_date_value');
+  const select = document.getElementById('medical_date_kind');
+  if (!input || !select) return;
+  const known = select.value === 'exact' || select.value === 'approximate';
+  requireValue(input, known && !select.disabled);
+  // Preserve an existing value if someone changes their mind. It must be
+  // cleared deliberately before a visit can be saved with an unknown date.
+  const area = input.closest('[data-medical-date]');
+  area.hidden = !known && !input.value && !input.hasAttribute('aria-invalid');
+  area.querySelector('[data-precision=unknown]').hidden = known || input.hasAttribute('aria-invalid');
+  area.querySelector('[data-precision=dated]').hidden = !known;
+  area.querySelector('[data-precision=approximate]').hidden = select.value !== 'approximate';
+}
+const dateKind = document.getElementById('medical_date_kind');
+if (dateKind) {
+  dateKind.addEventListener('change', () => {
+    const date = document.getElementById('medical_date_value');
+    // The previous format error no longer applies after changing precision.
+    if (date && date.hasAttribute('aria-invalid')) {
+      date.removeAttribute('aria-invalid');
+      const hint = document.getElementById(date.id + '-hint');
+      date.setAttribute('aria-describedby', hint.id);
+      document.getElementById(date.id + '-error').hidden = true;
+      const link = document.querySelector('#errors a[href="#medical_date_value"]');
+      if (link) {
+        const row = link.closest('li');
+        if (row) row.remove();
+        else link.closest('h2').hidden = true;
+        if (!summary.querySelector('li, a[href="#file"]')) summary.hidden = true;
+      }
+    }
+    syncVisitDate();
+  });
+  window.addEventListener('pageshow', syncVisitDate);
+  syncVisitDate();
+}
+
 // Plain select/text inputs remain usable when JavaScript is unavailable.
+// Keep native, keyboard-accessible menus. Long selected options can otherwise
+// hide the distinguishing end of a person's name, birth year or record number.
+function showChoice(select) {
+  const face = select.nextElementSibling;
+  if (!face || !face.classList.contains('select-face')) return;
+  const option = select.options[select.selectedIndex];
+  face.firstChild.textContent = option ? option.text : '';
+}
 function enhanceFields(root) {
+  root.querySelectorAll('.field select, #preferred, [data-new-details] select').forEach(select => {
+    if (select.closest('[data-select-person], .select-box')) return;
+    const box = document.createElement('div');
+    box.className = 'select-box';
+    const face = document.createElement('span');
+    face.className = 'select-face';
+    face.setAttribute('aria-hidden', 'true');
+    face.appendChild(document.createElement('bdi'));
+    select.before(box);
+    box.append(select, face);
+    select.addEventListener('input', () => showChoice(select));
+    select.addEventListener('change', () => showChoice(select));
+    showChoice(select);
+  });
   root.querySelectorAll('[data-preset]').forEach(group => {
     const select = group.querySelector('select');
     const custom = group.querySelector('[data-custom]');
     const update = () => {
       custom.hidden = select.value !== '__custom__';
-      custom.querySelector('input').required = select.required && !custom.hidden;
+      requireValue(custom.querySelector('input'), select.required && !custom.hidden);
     };
     select.addEventListener('change', () => {
       update();
@@ -143,6 +242,7 @@ function enhanceFields(root) {
   });
 }
 enhanceFields(document);
+window.addEventListener('pageshow', () => document.querySelectorAll('.select-box select').forEach(showChoice));
 
 // Progressive enhancement only. Validation and saving stay on the server.
 const intake = document.querySelector('[data-intake]');
@@ -157,8 +257,10 @@ if (intake) {
   const mode = intake.querySelector('#mode');
   const showMode = () => intake.querySelectorAll('[data-patient-mode]').forEach(group => {
     group.hidden = group.dataset.patientMode !== mode.value;
+    setGroupRequirements(group, !group.hidden);
   });
   mode.addEventListener('change', showMode);
+  window.addEventListener('pageshow', showMode);
   showMode();
   const refreshOrders = () => {
     const orders = [...intake.querySelectorAll('[data-repeat="orders"] [data-rows] > [data-row]')];
@@ -173,6 +275,7 @@ if (intake) {
       });
       if (selected && !orders.some(row => row.dataset.row === selected)) select.add(new Option(intake.dataset.removedLabel, selected));
       select.value = selected;
+      showChoice(select);
     });
   };
   intake.querySelectorAll('[data-repeat]').forEach(section => {

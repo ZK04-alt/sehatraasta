@@ -35,11 +35,12 @@ if (visitForm) {
   async function flushVisit() {
     clearTimeout(timer);
     if (pending && !await pending) return false;
-    while (dirty) if (!await saveVisit()) return false;
+    while (dirty) if (stopped || !await saveVisit()) return false;
     return true;
   }
-  if (window.srNavigate) window.srFlushUnfinished = flushVisit;
-  function changed() {
+  window.srFlushUnfinished = flushVisit;
+  function changed(event) {
+    if(event && event.target.type==='search' && !event.target.name) return;
     if (stopped) return;
     dirty = true;
     note.textContent = visitForm.dataset.saving;
@@ -57,9 +58,8 @@ if (visitForm) {
     event.preventDefault();
     if (submitting) return;
     submitting = true;
+    if (!await flushVisit()) { submitting = false; return; }
     stopped = true;
-    clearTimeout(timer);
-    if (pending && !await pending) { submitting = false; stopped = false; return; }
     const intent = document.createElement('input');
     intent.type = 'hidden'; intent.name = 'intent';
     intent.value = event.submitter ? event.submitter.value : 'save';
@@ -73,7 +73,7 @@ if (visitForm) {
   }, true);
   document.addEventListener('click', async event => {
     const link = event.target.closest('a[href]');
-    if (!link || stopped || (!dirty && !pending) || event.ctrlKey || event.metaKey || event.shiftKey || link.target) return;
+    if (event.defaultPrevented || !link || stopped || (!dirty && !pending) || event.ctrlKey || event.metaKey || event.shiftKey || link.target) return;
     const current = window.srCurrentURL ? new URL(window.srCurrentURL()) : location;
     const target = new URL(link.href, current.href);
     if (target.origin !== current.origin || (target.hash && target.pathname === current.pathname)) return;

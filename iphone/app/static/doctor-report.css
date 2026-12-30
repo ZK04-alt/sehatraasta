@@ -1,31 +1,178 @@
-@font-face{font-family:ReportArabic;src:url('fonts/NotoSansArabic.ttf') format('truetype');font-display:block}
-*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#111}body{font:15px/1.5 Arial,ReportArabic,sans-serif}body[dir=rtl],html[dir=rtl] body{font-family:ReportArabic,Arial,sans-serif}
-.report-toolbar{padding:16px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #ccc;font-size:14px}.report-toolbar a{color:#333}.report-toolbar button{background:#333;color:white;padding:10px 16px;border:0;border-radius:2px;font:inherit}.report-toolbar button:disabled{opacity:.5}.doctor-report{max-width:186mm;padding:24px 12px;margin:0 auto}.patient-heading{border-bottom:2px solid #222;padding-bottom:16px}.patient-heading img{float:inline-end;height:38px;object-fit:contain}.patient-heading h1{font-size:22px;margin:0 0 8px}.patient-heading h2{font-size:20px;margin:0}.patient-heading p{margin:4px 0 0}.report-visit{margin-top:24px}.visit-heading{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid #aaa;padding-bottom:8px}.visit-heading h2{font-size:18px;margin:0}.visit-heading p{margin:4px 0}.report-qr{margin:0;text-align:center;flex-shrink:0}.qr{width:74px;height:74px}.report-qr figcaption{font-size:9px;max-width:90px}h3{font-size:16px;margin:16px 0 6px}dl{margin:8px 0;padding-bottom:8px;border-bottom:1px solid #ddd}.report-fields{display:grid;grid-template-columns:36% 1fr;gap:3px 12px}dt{font-weight:bold}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}p{overflow-wrap:anywhere}table{width:100%;border-collapse:collapse}th,td{text-align:start;border-bottom:1px solid #ccc;padding:5px;vertical-align:top}.report-note{font-size:11px;border-top:1px solid #aaa;margin-top:24px;padding-top:8px}.document-appendix{break-before:page}.document-pages img{display:block;max-width:100%;height:auto;object-fit:contain}.document-page+.document-page{break-before:page}.document-page{break-inside:avoid;margin:0}.document-page figcaption{font-size:10px;margin-bottom:6px}
-.visit-heading>div{min-width:0;overflow-wrap:anywhere}.patient-heading h2{overflow-wrap:anywhere}.report-qr{width:90px}.report-qr figcaption{overflow-wrap:anywhere}.continuation-identity{display:none}.prepared-date{font-size:11px;color:#333}.document-identity{font-size:11px}
-.report-fields{display:table;table-layout:fixed;margin:8px 0;border-bottom:1px solid #ddd}.report-fields th,.report-fields td{border:0;padding:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.report-fields th{width:36%;padding-inline-end:12px}.report-fields tr{break-inside:avoid}
-@media print{
- @page{size:A4;margin:12mm 12mm 22mm;background:#fff}
- html,body{background:#fff!important;width:auto;min-width:0}
- body{font-size:10pt}
- .report-toolbar{display:none!important}
- .report-original{display:none!important}
- .doctor-report{padding:0;margin:0;max-width:none;width:100%;background:#fff!important}
- .continuation-identity{display:block;position:fixed;bottom:0;left:0;right:0;z-index:1;border-top:1px solid #aaa;padding-top:2mm;font-size:8pt;background:#fff}
- .patient-heading{padding-bottom:6mm}
- h2,h3,.visit-heading{break-after:avoid}
- .visit-heading{break-inside:avoid}
- dl{break-inside:avoid}
- .report-fields{break-inside:avoid}
- dt,dd{break-inside:avoid}
- .document-pages img{max-height:225mm;width:auto;margin:0 auto}
- .document-appendix p{margin:0 0 4mm}
- .document-appendix>h3,.document-appendix>p{display:none}
- .report-note{font-size:8pt}
- .qr{width:22mm;height:22mm}
- .report-qr{width:24mm}
- html[data-report-ready=no] .doctor-report{display:none}
- html[data-report-ready=no] .report-toolbar{display:block!important}
+/* Use bundled fonts for both the paper and the preview. */
+@font-face { font-family: "DM Sans"; src: url("fonts/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic"; src: url("fonts/NotoSansArabic.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{--ink:#24302a;--olive:#3e5943;--quiet:#506056;--line:#dce0d8;--paper:#faf7f0;--leading:1.42}
+body{font:400 1rem/var(--leading) "DM Sans","Noto Sans Arabic",sans-serif;color:var(--ink);
+  margin:0;background:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+[dir=rtl] body{font-family:"Noto Sans Arabic","DM Sans",sans-serif;--leading:1.75}
+bdi[dir=ltr],time{font-family:"DM Sans","Noto Sans Arabic",sans-serif;display:inline-block;max-width:100%}
+h1,h2,h3,p,figure{margin:0}
+p+p{margin-block-start:.22em}
+h1,h2,h3{font-weight:720;line-height:1.25}
+[dir=rtl] :is(h1,h2,h3){line-height:1.55}
+h1{font-size:1.55em}h2{font-size:1.2em}h3{font-size:1.03em;color:var(--olive);margin-block:1em .3em}
+a{color:var(--olive);text-underline-offset:3px;font-weight:650}
+button{font:inherit;font-weight:670;color:#fff;background:var(--olive);border:0;border-radius:10px;cursor:pointer;padding:10px 15px}
+button:disabled{color:#475446;background:#e3ebdd;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid #89512e;outline-offset:3px}
+.ic{width:1.25em;height:1.25em;flex:none}
+[dir=rtl] .ic-back{transform:scaleX(-1)}
+.report-toolbar,.report-links{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 20px;padding:10px 20px}
+.report-toolbar{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:2}
+.report-toolbar.in-flow,.report-toolbar.by-keyboard{position:static}
+.report-toolbar a,.report-toolbar button,.report-links a,.report-original{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#report-status{order:1;font-size:.94rem;color:var(--quiet)}
+#report-status[role=alert]{width:100%;text-align:center;color:#92332d}
+#report-retry{background:none;color:var(--olive);text-decoration:underline}
+.report-toolbar a:first-child{text-decoration:none}
+.paged-summary{width:100%;border-spacing:0;table-layout:fixed}
+.paged-summary>tbody>tr>td,.paged-summary>thead>tr>td{padding:0;vertical-align:top}
+.paged-summary>thead{display:none}
+.continuation-identity{display:none}
+.doctor-report{background:white;max-width:52rem;margin:20px auto;padding:36px}
+.patient-heading{border-block-start:4px solid var(--olive);padding-block-start:1em}
+.patient-heading img{float:right;width:8em;height:auto;margin-inline-start:1em}
+[dir=rtl] .patient-heading img{float:left}
+.patient-heading h2{margin:.65em 0 .3em;font-size:1.38em}
+.patient-heading h2 span{font-size:.75em;font-weight:550;display:inline-block}
+.prepared-date,.report-note,.privacy{font-size:.93em;color:var(--quiet)}
+.prepared-date span{display:inline-block;margin-inline-start:1em}
+.scope{margin-block:.65em .3em;color:var(--olive)}
+.origin{font-size:.98em;color:var(--ink)}
+.privacy{margin-top:8px}
+.report-visit{margin-top:1.25em;border-top:1.5px solid var(--olive);padding-top:.8em}
+.visit-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.visit-heading h2{margin-bottom:.25em}
+.visit-heading .index{color:var(--olive);display:block;font-size:.84em;margin-bottom:.18em}
+.report-qr{flex:0 0 6rem;text-align:center}
+.qr{display:block;flex:none;width:100%;height:auto}
+.report-qr figcaption{font-size:.8em}
+.report-fields{width:100%;border-collapse:collapse;table-layout:fixed}
+.report-fields th,.report-fields td{padding:.18em 0;text-align:start;vertical-align:top;white-space:pre-wrap}
+.report-fields th{width:34%;font-weight:500;color:var(--quiet);padding-inline-end:1em}
+.field-record>.report-fields:first-child:not(.long-field) tr:first-child td{font-weight:700}
+.long-field th{width:auto}
+.field-reference{display:none}
+.field-record+.field-record{border-top:1px solid var(--line);margin-top:.5em}
+.expense{display:flex;flex-wrap:wrap;gap:4px 1em;align-items:baseline}
+.expense span{font-size:.94em}
+.total{font-weight:680;margin-top:.5em}
+.report-note{margin-block:1.3em 0;border-top:1px solid var(--line);padding-block-start:1em}
+.document-appendix{margin-top:1.5em;border-top:2px solid var(--olive)}
+.document-header{display:none}
+.document-page{margin-block:0 1em}
+.document-page figcaption{font-size:.92em;padding-block:.5em}
+.document-page h3{margin:0}
+.page-no{float:right;margin-inline-start:1em}
+[dir=rtl] .page-no{float:left}
+.appendix-owner{font-weight:550}
+.document-pages img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--line)}
+@media screen and (max-width:700px){
+ /* Let each action wrap as a unit at large text sizes, including in a WebView. */
+ .report-toolbar{justify-content:space-between;padding:6px 16px;gap:4px 12px}
+ .report-toolbar a,.report-toolbar button{max-width:100%;overflow-wrap:normal}
+ .report-toolbar a:last-of-type{margin-inline-start:auto}
+ /* Busy and failure messages remain visible. When ready, the enabled action
+    takes their place and the live region still announces completion. */
+ html[data-report-ready=yes] #report-status[role=status]{
+   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+ }
+ .report-toolbar #report-print{order:2;flex:1 1 max-content}
+ .report-toolbar #report-status{order:1;flex:0 1 auto}
+ .report-toolbar #report-retry{order:3}
+ .report-toolbar #report-status[role=alert]{flex-basis:100%}
+ .doctor-report{margin:0;padding:20px}
+ .patient-heading img{width:min(6.3em,31%)}
+ .prepared-date span{margin-inline-start:0;display:block}
 }
-/* Mobile preview rules must not override A4 print layout in Android WebView. */
-@media screen{.report-toolbar a,.report-toolbar button,.report-original{display:inline-flex;align-items:center;min-block-size:48px;padding:10px 12px}.report-toolbar a:focus-visible,.report-original:focus-visible{outline:2px solid #333;outline-offset:3px}}
-@media screen and (max-width:480px){.doctor-report{padding:16px}.report-toolbar{padding:12px}.report-fields tr,.report-fields th,.report-fields td{display:block;width:100%}.report-fields td{padding-bottom:8px}.patient-heading img{width:100px}}
+@media screen and (max-width:480px){
+ .doctor-report{padding:16px}
+ .report-fields tr,.report-fields th,.report-fields td{display:block;width:100%}
+ .report-fields th{font-size:.93em;padding-bottom:0}
+ .report-fields td{padding-block:0 .38em}
+ .report-toolbar #report-print{padding:8px}
+ .patient-heading h1{font-size:1.38em;overflow-wrap:normal}
+ .patient-heading h2{clear:both}
+}
+@media screen and (max-width:320px){
+ .report-toolbar{padding-inline:12px}
+ .patient-heading img{width:28%}
+}
+@media print{
+ @page{size:A4;margin:12mm 13mm 23mm;
+   @bottom-right{content:counter(page) " / " counter(pages);font:9pt "DM Sans",sans-serif;color:#3e5943;direction:ltr}
+ }
+ html,body{background:#fff!important;color:#18231b;width:auto;min-width:0}
+ body{font-variant-ligatures:none;font-size:10.5pt;--leading:1.28;orphans:2;widows:2}
+ [dir=rtl] body{--leading:1.52;font-size:10.5pt}
+ .report-toolbar,.report-links,.report-original{display:none!important}
+ .privacy{font-size:9pt;margin-top:1mm}
+ .doctor-report{padding:0;margin:0;max-width:none;width:100%;background:#fff!important}
+ /* The print engine reserves real space each time it repeats this header. */
+ .paged-summary>thead{display:table-header-group;break-inside:avoid}
+ .continuation-identity{display:block;padding:0 0 2mm;font-size:9pt;line-height:1.42}
+ .paged-summary>tbody>tr,.paged-summary>tbody>tr>td{break-inside:auto}
+ .paged-summary>tbody>tr>td{padding-bottom:1mm}
+ .patient-heading{padding-block-start:3mm;border-top-width:.85mm;break-inside:avoid}
+ .patient-heading h2{margin-block:2mm 1mm}
+ .patient-heading img{width:36mm}
+ .patient-heading h1{font-size:15pt}
+ .report-note,.prepared-date,.origin{font-size:9.3pt}
+ .report-visit{margin-top:3mm;border-top:.35mm solid #8f9f8d;padding-top:2.5mm}
+ .visit-heading,.expense,.total{break-inside:avoid}
+ .visit-heading:not(:last-child),h3{break-after:avoid}
+ .visit-heading .index{display:inline-block;margin:0;margin-inline-end:4mm;font-size:1em}
+ .visit-heading h2{font-size:12pt}
+ .report-qr{display:flex;align-items:center;gap:1.5mm;flex-basis:49mm}
+ .qr{width:23mm;height:23mm;flex:0 0 23mm;object-fit:contain}
+ .report-qr figcaption{font-size:8.5pt;text-align:start}
+ /* Only short rows stay whole. Avoiding breaks on a complete record can
+    push many pages of fields to a fresh page, leaving just the heading. */
+ .record-section,.report-fields,.report-fields tbody,.report-fields td{break-inside:auto}
+ .report-fields:not(.long-field) tr,.long-field thead{break-inside:avoid}
+ .long-field thead{display:table-header-group;break-after:avoid}
+ .long-field tbody tr{break-inside:auto}
+ .long-field thead th{width:auto;font-weight:650;padding-top:1.4mm}
+ .field-reference{display:inline;font-weight:500}
+ .long-field td{padding-bottom:1mm}
+ h3{margin-block:2.8mm 1mm;font-size:11pt}
+ .report-fields th,.report-fields td{padding-block:.35mm}
+ .report-fields th{width:32%}
+ .report-fields td{white-space:pre-wrap}
+ .report-note{margin-top:4mm;padding-top:2mm;break-inside:avoid}
+ .document-appendix{margin:0;border:0}
+ .document-page{break-before:page;break-inside:avoid;margin:0;display:flex;flex-direction:column;height:255mm}
+ .document-page figcaption{flex:none;border-bottom:.35mm solid var(--olive);font-size:9.5pt;padding:0 0 2mm;margin:0 0 3mm}
+ .document-page img{flex:1 1 0%;min-height:0;height:0;width:100%;border:0;object-fit:contain;object-position:center top}
+ html:not([data-report-ready=yes]) .doctor-report,html:not([data-report-ready=yes]) .continuation-identity{display:none}
+ html:not([data-report-ready=yes]) .report-toolbar{display:block!important;position:static}
+}
+
+@media screen{
+ .origin,.privacy{display:none}
+ .preview-note{font-size:.93rem;color:var(--quiet);margin-top:6px}
+ #explain{display:flex;align-items:center;gap:10px;justify-content:space-between;
+  background:none;color:var(--teal,#3c5643);width:100%;padding:8px 0;min-height:48px;
+  border:none;text-align:start;font:inherit;font-weight:650;cursor:pointer}
+ #explain:after{content:'+';font-size:1.4rem}
+ #explain[aria-expanded=true]:after{content:'−'}
+ #explain[aria-expanded=false]+#report-explanation{display:none}
+ .report-note{margin-top:12px;padding:0}
+}
+@media print{
+ .preview-note,#explain{display:none!important}
+}
+
+.short-code{display:block;letter-spacing:.025em;font-weight:640;font-variant-numeric:tabular-nums}
+@media screen {
+ .visit-heading{flex-wrap:wrap}
+ .visit-heading>div{flex:1 1 9rem}
+ .report-qr{flex:0 0 7.25rem;max-width:100%}
+ .report-qr .qr{width:min(6rem,100%);margin-inline:auto}
+ .report-qr figcaption{font-size:.88rem}
+ .short-code{font:650 .92rem/1.5 ui-monospace,monospace;white-space:nowrap;letter-spacing:0}
+}

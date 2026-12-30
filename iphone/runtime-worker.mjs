@@ -39,18 +39,23 @@ async function freeze() {
   if(releaseLock) releaseLock();
 }
 
+let startupStep='';
 async function bootstrap(message) {
   if(runtime || capability || message.origin !== self.location.origin || message.mount !== mount) {
     throw new Error('Invalid bootstrap');
   }
   if(typeof message.capability !== 'string' || message.capability.length < 16) throw new Error('Invalid capability');
   capability = message.capability;
+  startupStep='storage';
   const files=await claimWriter(message);
+  startupStep='assets';
   runtime = await loadPyodide({indexURL:new URL('./runtime/',import.meta.url).href,
     stdout:()=>{}, stderr:()=>{}});
   const response = await fetch(new URL('./application.zip',import.meta.url));
   if(!response.ok) throw new Error('Application package unavailable');
   runtime.unpackArchive(await response.arrayBuffer(),'zip',{extractDir:'/app'});
+  startupStep='storage';
+  if(message.progress===true)self.postMessage({type:'opening-records',capability});
   for(const file of files) {
     const path='/records/'+file.path;
     if(file.path.startsWith('/') || /[\\\x00]/.test(file.path) ||
@@ -60,6 +65,7 @@ async function bootstrap(message) {
   }
   files.length=0;
   runtime.globals.set('sr_origin',message.origin);
+  startupStep='';
   await runtime.runPythonAsync(`
 import sys
 from pathlib import Path
@@ -114,6 +120,7 @@ self.onmessage = ({data}) => {
       // the runtime through an error message or the browser console.
       self.postMessage({type:'failure',id:data.id,capability,
         stage:data.type === 'bootstrap' ? 'startup' : 'request',
+        step:data.type === 'bootstrap' ? startupStep : '',
         code:error.constructor.name});
     }
   });

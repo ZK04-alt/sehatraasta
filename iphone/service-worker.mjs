@@ -1,5 +1,5 @@
 const base='/sehatraasta/iphone/',mount=base+'app',marker=base+'.complete';
-const BUILD_ID='c20b74269ec394c8b4908e51cbab7a964773b17aacbba9046036cb708aaf7eb3';
+const BUILD_ID='984551b7675cf18b93653c18c644dda661a57cdeafa4eb339dae89d1b47edc5f';
 const owners=new Map();
 const hexadecimal=buffer=>[...new Uint8Array(buffer)].map(v=>v.toString(16).padStart(2,'0')).join('');
 const digest=async bytes=>hexadecimal(await crypto.subtle.digest('SHA-256',bytes));

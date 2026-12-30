@@ -1,8 +1,8 @@
 {
-  "version": "1.6.0-iphone",
-  "asset_set": "c20b74269ec394c8b4908e51cbab7a964773b17aacbba9046036cb708aaf7eb3",
+  "version": "1.7.0-iphone",
+  "asset_set": "984551b7675cf18b93653c18c644dda661a57cdeafa4eb339dae89d1b47edc5f",
   "runtime": "314.0.7",
-  "source_revision": "b80be15db73f2742d2f3bd368d6d5f544b6818ec",
+  "source_revision": "4004535f82774287c6b5a152476bc8bc9297d770",
   "dependencies": {
     "flask": "3.1.3",
     "werkzeug": "3.1.9",
@@ -17,43 +17,63 @@
   "assets": [
     {
       "path": "app/static/android-wordmark.svg",
-      "size": 14244,
-      "sha256": "e1c3a460cd2ec49a2d420b1a758ccc8c6f2aeccc82bfbbe358ef6b56c34a207b"
+      "size": 14248,
+      "sha256": "a5c836b80fb694535710788d75d4e51360ecfc13d23585864f18c6a4a800dfe3"
     },
     {
       "path": "app/static/android.css",
-      "size": 135,
-      "sha256": "9a3fa9d1f78c40c741292f71b5d45743a905fc72d3be2fa418bbf256eaa4e375"
+      "size": 137,
+      "sha256": "20dc436d58053e22ccf5ed887ecd563cf2a5d77e6b5de51b6f9d900e1685d80b"
     },
     {
       "path": "app/static/app.css",
-      "size": 15256,
-      "sha256": "5c15ad9d53ef4d42f4b6418a468dcb04442ba9202ce7206d93ae64247f1a2792"
+      "size": 15444,
+      "sha256": "88a1088f935fc2113c327bb64c7d29ac99a62bc4871c660b96cdd214df84acbd"
     },
     {
       "path": "app/static/app.js",
-      "size": 11890,
-      "sha256": "1be1785850b327ad575e3177c0c4d487e40cda469694d85815f2c4a48e6a3c97"
+      "size": 17194,
+      "sha256": "b6faf965be4a49595fa86c518a1b1a915e53528c93d1421b6f8466207fada143"
     },
     {
       "path": "app/static/doctor-report.css",
-      "size": 4239,
-      "sha256": "249464c472a7dd10ac1c5ec581140adb44503705fd523664d1a01ef45a2a93f1"
+      "size": 10613,
+      "sha256": "d5ac1a5327b65af46ae47e91d117bef07b14cf94e90051d5dedad42ab00b0f8d"
     },
     {
       "path": "app/static/doctor-report.js",
-      "size": 6731,
-      "sha256": "4d4bb0add0437c513f14cf646289b0688ad633c61182716d8f7d2d61a16178d3"
+      "size": 7728,
+      "sha256": "279e290f7d88900a2d745d3eda62dfd1d274deb89e7ed48861af7e879f72120e"
+    },
+    {
+      "path": "app/static/downloads.js",
+      "size": 3139,
+      "sha256": "95feb1350bf5b785cf24cd8c1ea04b4ed9705cfc9c973bf63a3386d86b00b0a2"
+    },
+    {
+      "path": "app/static/experience.js",
+      "size": 18129,
+      "sha256": "37414b25b7679160b28e975354ef30ab05f6c72ff46918403fa6916d1a16d9aa"
     },
     {
       "path": "app/static/favicon.svg",
-      "size": 270,
-      "sha256": "06c9fb155a98317564a71e549ecdc8bf001af225d26f49a217945b1bbb5d48f6"
+      "size": 271,
+      "sha256": "f2496e948c5ed31995a62f16a52070f2862ef38ed5a9a3a541fa32c94bcfd807"
+    },
+    {
+      "path": "app/static/fonts/DMSans-OFL.txt",
+      "size": 4481,
+      "sha256": "be5f632588774077cbb19a8d3fd788fbc7861af041f4e7165eae5822b11392b3"
+    },
+    {
+      "path": "app/static/fonts/DMSans.ttf",
+      "size": 240164,
+      "sha256": "8cd08d97e89c24d0aa92edd2f0f4c8ee6195eee9b7c9f154865a58b02f0c1c0d"
     },
     {
       "path": "app/static/fonts/librefranklin-OFL.txt",
-      "size": 4402,
-      "sha256": "d7b2fe0ec746c8a34494bde36c0d13d1a9b8d1aa31eeb8b822593bde9ad8c406"
+      "size": 4495,
+      "sha256": "2710268527181a27b8e938617551bae29e714e6525247be6679bf897a9942a60"
     },
     {
       "path": "app/static/fonts/LibreFranklin.ttf",
@@ -62,8 +82,8 @@
     },
     {
       "path": "app/static/fonts/notosansarabic-OFL.txt",
-      "size": 4382,
-      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96"
+      "size": 4475,
+      "sha256": "3b7e321615e412e5fbb9eab5bf1c0a4cb84c732d3d5a9e9e3822972d5fb70b97"
     },
     {
       "path": "app/static/fonts/NotoSansArabic.ttf",
@@ -72,8 +92,8 @@
     },
     {
       "path": "app/static/fonts/publicsans-OFL.txt",
-      "size": 4390,
-      "sha256": "157a9e77f7580246e97c769490e2e977ae94399f9d30f4556015c41fe8c28bac"
+      "size": 4483,
+      "sha256": "e0468b7b70bcf81a25f3f2347080e05514562380f54d998711fc356f0c8fda33"
     },
     {
       "path": "app/static/fonts/PublicSans.ttf",
@@ -82,8 +102,13 @@
     },
     {
       "path": "app/static/interface.css",
-      "size": 13419,
-      "sha256": "22df9c128f4ddee3fa0c5317a4cb97af1b2df9699c91478d063692b8c4376e27"
+      "size": 29796,
+      "sha256": "f928f8a9f3adf424b3d355509989041f7f79b409f75b483f85861063a053de8a"
+    },
+    {
+      "path": "app/static/tasks.css",
+      "size": 19151,
+      "sha256": "22b54b616e827aa88d1bfd90b52085472e2d5c36773ecf3f82b1699181a8c25e"
     },
     {
       "path": "app/static/vendor/pdfjs/cmaps/78-EUC-H.bcmap",
@@ -657,8 +682,8 @@
     },
     {
       "path": "app/static/vendor/pdfjs/cmaps/LICENSE",
-      "size": 2080,
-      "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2"
+      "size": 2116,
+      "sha256": "24c20d022ae9ab5d37501df4d9818bb073c709193d4f0648cc71e937eb6967bb"
     },
     {
       "path": "app/static/vendor/pdfjs/cmaps/NWP-H.bcmap",
@@ -932,18 +957,18 @@
     },
     {
       "path": "app/static/vendor/pdfjs/LICENSE",
-      "size": 10174,
-      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      "size": 10351,
+      "sha256": "eb3d7b5485466acbd81f2b496f595ab637d2792e268206b27d99e793bdb67549"
     },
     {
       "path": "app/static/vendor/pdfjs/pdf.min.mjs",
-      "size": 518555,
-      "sha256": "f401927e692efc7735e0cd528c490d0dd31b7f0972c122b7040df805be45cce4"
+      "size": 518582,
+      "sha256": "316a4cef116f0abbd14b82277ac968d8044ee44e5ff12ebe06a26110294e2d15"
     },
     {
       "path": "app/static/vendor/pdfjs/pdf.worker.min.mjs",
-      "size": 1317034,
-      "sha256": "a33cfe728c584fdba4fcc1fd54bcdc2f9f2f13889ddbb5b2bd1d0f8cbe49b84e"
+      "size": 1317061,
+      "sha256": "da2b89bc6f1bbd3a0aac20f93b571107ec5e2b37b8541f63a919c48a65936dd9"
     },
     {
       "path": "app/static/vendor/pdfjs/standard_fonts/FoxitDingbats.pfb",
@@ -1017,13 +1042,13 @@
     },
     {
       "path": "app/static/vendor/pdfjs/standard_fonts/LICENSE_FOXIT",
-      "size": 1553,
-      "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7"
+      "size": 1580,
+      "sha256": "77f43e2de90fdc20a82bb3280981c1de1109d7d84657f14ab2ef17e03271b7fa"
     },
     {
       "path": "app/static/vendor/pdfjs/standard_fonts/LICENSE_LIBERATION",
-      "size": 22154,
-      "sha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc"
+      "size": 22517,
+      "sha256": "11e0a4e00290bd08e99410f72c6fa4b04266a956046d15c089b387710915ec17"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/jbig2.wasm",
@@ -1032,38 +1057,38 @@
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
-      "size": 145703,
-      "sha256": "04c795a6657a4553a64b781ea3e85256203d913c3b71b72b85fa3ce00622f458"
+      "size": 145718,
+      "sha256": "419f089e274e66b8f7375a2a70782a86fcef6c931fcba98c60d4212336f3891e"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/LICENSE_JBIG2",
-      "size": 12862,
-      "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+      "size": 13058,
+      "sha256": "ef44f206264c563e3f12ce5662adcad4198810497205a5360afd7530cd8dcd86"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/LICENSE_OPENJPEG",
-      "size": 2112,
-      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+      "size": 2151,
+      "sha256": "1203c08d905d7ea23de2efc40fbfb147d593c327cf72f0d55c1e13081798d48d"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/LICENSE_PDFJS_JBIG2",
-      "size": 555,
-      "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+      "size": 568,
+      "sha256": "d94ea7e2419c2b314bfc6057e70a6bdaba7475f6386b88dc18377c221292b48e"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
-      "size": 1285,
-      "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+      "size": 1307,
+      "sha256": "52a1dfd135563d2b26bd7a8653613976b193582dbba7ca67426dbcc67a5e6ac4"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/LICENSE_PDFJS_QCMS",
-      "size": 1036,
-      "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+      "size": 1055,
+      "sha256": "9eb6f69d48a1dd764e8a33f14a584f460d3cec653477c136a95dd6df9c249211"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/LICENSE_QCMS",
-      "size": 1121,
-      "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc"
+      "size": 1142,
+      "sha256": "23a6599de1d79f7b3dbe4c502b16155a9e270ae0647a5a702fd2507e536c3619"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/openjpeg.wasm",
@@ -1072,8 +1097,8 @@
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
-      "size": 451590,
-      "sha256": "0f998419819da4491d8302222aa9e2ff2494685641aa2a6c21c3760c29f3e319"
+      "size": 451607,
+      "sha256": "2223c06028f9f7424a9e0fc74923ca533ef699f0b270791d13358e64efc84745"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/qcms_bg.wasm",
@@ -1082,8 +1107,8 @@
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/quickjs-eval.js",
-      "size": 6232,
-      "sha256": "fe7930418e869791ce892567dbd0bc4698152b7e550b5cefa553992c56ddc325"
+      "size": 6248,
+      "sha256": "6ac746bc102aa8823692ceb3ba22c175e912d9a1d2c9db22bc383fc05f30dcd4"
     },
     {
       "path": "app/static/vendor/pdfjs/wasm/quickjs-eval.wasm",
@@ -1091,24 +1116,29 @@
       "sha256": "7bcacc9f22cacf7e9b23866d2a6d1639693d40c7f144e41b7c69ed37ba9cbe8f"
     },
     {
+      "path": "app/static/viewer.js",
+      "size": 6982,
+      "sha256": "8daa38d6c16a6e68575fdddb50bf224743ae29d6d9da87e8408ce9b389bc211f"
+    },
+    {
       "path": "app/static/visit-autosave.js",
-      "size": 4614,
-      "sha256": "0997dc7f9003ce24f04e0819a38ff8221e2e9f0f10001d046e7f2fb88fbfb892"
+      "size": 4661,
+      "sha256": "0534416cb57052f3e72b2c712b7d13d578a1d76ff6215e2898907a566a2653d2"
     },
     {
       "path": "app/static/wordmark.svg",
-      "size": 14244,
-      "sha256": "e1c3a460cd2ec49a2d420b1a758ccc8c6f2aeccc82bfbbe358ef6b56c34a207b"
+      "size": 14248,
+      "sha256": "a5c836b80fb694535710788d75d4e51360ecfc13d23585864f18c6a4a800dfe3"
     },
     {
       "path": "application.zip",
-      "size": 4141832,
-      "sha256": "713da181882b88bde65469e7edd0e08700301c4ab807fdb85946027049db4fd7"
+      "size": 4325096,
+      "sha256": "3d23573d2973822e9137f80e71e27d23c199c0581c859fb3833846fe33e6b207"
     },
     {
       "path": "bridge.js",
-      "size": 3890,
-      "sha256": "61e9800d71b3e00743c212a48af5f48b0b3fd0596e7210782d56685a7dcee5e7"
+      "size": 4670,
+      "sha256": "2abeeb4d6e8a860984ee1674a44aee588d94608b3e41d00c5265d01bc7143a28"
     },
     {
       "path": "icon-192.png",
@@ -1122,23 +1152,23 @@
     },
     {
       "path": "index.html",
-      "size": 1895,
-      "sha256": "23550988d50b0a9973c8f4904f7e4ccc4217bdb0d4db2b9a10e5885a2999f1f6"
+      "size": 2077,
+      "sha256": "015ee8db1155e69ad1359eacdb9441e9f36f8f5a827e99413ea8d9e9c2253c51"
     },
     {
       "path": "manifest.webmanifest",
-      "size": 391,
-      "sha256": "eaa58bc80efcb72fbc1f95b333102999f5363a11385a0c5ee5184127c1431b02"
+      "size": 392,
+      "sha256": "b58b75b766e59c826beabc6e690e6c8e41de51a856a66f440c71a5de79ed9ea2"
     },
     {
       "path": "platform.css",
-      "size": 361,
-      "sha256": "c372c76ffd8de2022ec0008d069d8b611d78affe332b02e70a97ffe456f928ae"
+      "size": 362,
+      "sha256": "f2e5c316e28ee576ddccc1cda867a74c33f28cc0db38f00e7f871ccb00de4c67"
     },
     {
       "path": "platform.mjs",
-      "size": 5096,
-      "sha256": "ff4075ae536caa87f692977df090218fdd8f6adeefc75fdae836a882eaa80c86"
+      "size": 5165,
+      "sha256": "d0a26dc14162a47ec8d8adccb35885e4d5a3d01a21eb355a762b1d941397993a"
     },
     {
       "path": "runtime/CPython-LICENSE.txt",
@@ -1182,28 +1212,28 @@
     },
     {
       "path": "runtime-worker.mjs",
-      "size": 4801,
-      "sha256": "848bf1eccbe01124ac27a634627f9a79fcc16efcbf4d4ad926b96568ac921149"
+      "size": 5183,
+      "sha256": "0b2595ec8eec614ae4d07d69d4bf0cb462f6375c53441dc9fced9ab78bbbd188"
     },
     {
       "path": "service-worker.mjs",
-      "size": 6830,
-      "sha256": "af6a55f9d1e663618d90adf64e5264494163b671cb7dbba50df2a1109896bb47"
+      "size": 6933,
+      "sha256": "6341609fb542ee7e83c55d1888856d8167bde91152041366ae95ab41c2192759"
     },
     {
       "path": "shell.css",
-      "size": 1612,
-      "sha256": "6ce4543af9e237f6f0456f8ae2415722bf86cbabf381ee389cfcae6831b15f6d"
+      "size": 4258,
+      "sha256": "ec7aa44bc91e21b570fcda5bf3507eb79f160787a6c55f592d8f530b89419f4a"
     },
     {
       "path": "shell.mjs",
-      "size": 16934,
-      "sha256": "ea0e4248531f9ada4d4554e6f551591d3b7110cf9d0a6a5245d4d80f2b7f294e"
+      "size": 24018,
+      "sha256": "e3cf56e8433bad24ea90fdcd090f7fead322bf124d08fb33942ab2712d7deb43"
     },
     {
       "path": "storage.mjs",
-      "size": 4739,
-      "sha256": "730080ac1e708b47030a9b9e2e16a190b80cfd8960c78a98b8dd3fe999269917"
+      "size": 4849,
+      "sha256": "3277d6c2f6ff11fc7e41e018d408738295173a9aca14be6b77c2eb37712a565a"
     },
     {
       "path": "vendor/jsqr-LICENSE.txt",

@@ -16,10 +16,27 @@ async function readDocument(url, format) {
   }
 }
 function documentCaption(section, number, count) {
-  const patient = document.querySelector('.patient-heading h2').textContent;
-  const details = document.querySelector('.patient-heading p').textContent;
-  return patient+' · '+details+' · '+section.querySelector('h3').textContent+' · '+section.querySelector('.document-identity').textContent+' · '+section.querySelector('.document-source').textContent+' · '+number+'/'+count;
+  const caption = document.createElement('figcaption');
+  const page = document.createElement('span');
+  const marker = document.createElement('bdi');
+  marker.dir = 'ltr';
+  marker.textContent = number + ' / ' + count;
+  page.append(section.dataset.pageLabel + ' ',marker);
+  page.className = 'page-no';
+  const identity = document.querySelector('.continuation-identity').cloneNode(true);
+  identity.className = 'appendix-owner';
+  caption.append(page,identity);
+  for (const child of section.querySelector('.document-header').children) caption.appendChild(child.cloneNode(true));
+  return caption;
 }
+const toolbar=document.querySelector('.report-toolbar');
+function fitToolbar(){
+  toolbar.classList.toggle('in-flow', toolbar.offsetHeight>innerHeight*.27);
+}
+if(window.ResizeObserver)new ResizeObserver(fitToolbar).observe(toolbar);
+window.addEventListener('resize',fitToolbar);
+document.addEventListener('keydown',event=>{if(event.key==='Tab')toolbar.classList.add('by-keyboard');});
+fitToolbar();
 document.documentElement.dataset.reportReady = 'no';
 button.addEventListener('click', () => {
   if (document.documentElement.dataset.reportReady !== 'yes') return;
@@ -45,7 +62,7 @@ async function prepare() {
         const image = new Image(); image.src = checkImage(result.pages[number]);
         image.alt = section.querySelector('h3').textContent+' — '+(number+1); await image.decode();
         const figure = document.createElement('figure'); figure.className = 'document-page';
-        const caption = document.createElement('figcaption'); caption.textContent = documentCaption(section,number+1,result.pages.length);
+        const caption = documentCaption(section,number+1,result.pages.length);
         figure.append(caption,image); container.append(figure); pages++;
       }
       continue;
@@ -72,8 +89,7 @@ async function prepare() {
         const image = new Image(); image.alt = section.querySelector('h3').textContent + ' — ' + number;
         image.src = checkImage(canvas.toDataURL('image/png')); await image.decode();
         const figure = document.createElement('figure'); figure.className = 'document-page';
-        const caption = document.createElement('figcaption');
-        caption.textContent = documentCaption(section,number,pdf.numPages);
+        const caption = documentCaption(section,number,pdf.numPages);
         figure.append(caption, image); container.append(figure);
         canvas.width = 0; canvas.height = 0; page.cleanup(); pages++;
       }
@@ -90,7 +106,7 @@ async function prepare() {
       document.documentElement.dataset.reportStage = 'decode-image';
       await image.decode();
       const figure = document.createElement('figure'); figure.className = 'document-page';
-      const caption = document.createElement('figcaption'); caption.textContent = documentCaption(section,1,1);
+      const caption = documentCaption(section,1,1);
       figure.append(caption,image); container.append(figure);
     }
   }
@@ -100,6 +116,7 @@ async function prepare() {
   document.documentElement.dataset.reportStage = 'images';
   await Promise.all([...document.images].map(image => image.decode()));
   document.documentElement.dataset.reportReady = 'yes';
+  retry.hidden = true;
   status.textContent = status.dataset.ready; button.disabled = false;
 }
 prepare().catch(error => {
@@ -107,8 +124,17 @@ prepare().catch(error => {
   document.documentElement.dataset.reportError = error.name;
   const limit = ['choose fewer documents','page limit','too many pages'].includes(error.message);
   const explanation = error.name === 'AbortError' ? status.dataset.timeout
+    : error.message==='choose fewer documents' ? status.dataset.bytes
     : limit ? status.dataset.limitError : status.dataset.error;
   status.textContent = explanation + (activeDocument ? ' '+activeDocument : '');
   status.setAttribute('role','alert');
   retry.hidden = false;
 });
+
+// Only collapse on screen. Full limitations remain in the printable document.
+const explain=document.getElementById('explain');
+if(explain){
+  explain.hidden=false;
+  explain.setAttribute('aria-expanded','false');
+  explain.onclick=()=>explain.setAttribute('aria-expanded',String(explain.getAttribute('aria-expanded')!=='true'));
+}
